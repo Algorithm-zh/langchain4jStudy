@@ -28,4 +28,5 @@ class AiCodeHelperTest {
         );
         aiCodeHelper.chatWithMessage(userMessage);
     }
+
 }

@@ -1,6 +1,7 @@
 package com.study.aistudy.ai;
 
 import com.study.aistudy.config.UserId;
+import dev.langchain4j.service.Result;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -29,5 +30,12 @@ class AiCodeHelperServiceTest {
         String userMessage = "您好，我是小柒，请帮我指定ai学习报告";
         AiCodeHelperService.Report report = aiCodeHelperService.chatForReport(userMessage);
         System.out.println(report);
+    }
+
+    @Test
+    void chatWithRag(){
+        Result<String> result = aiCodeHelperService.chatWithRag("图像组计划是什么？");
+        System.out.println(result.sources());
+        System.out.println(result.content());
     }
 }

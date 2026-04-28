@@ -3,6 +3,7 @@ package com.study.aistudy.ai;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.rag.content.retriever.ContentRetriever;
 import dev.langchain4j.service.AiServices;
 import dev.langchain4j.store.memory.chat.ChatMemoryStore;
 import jakarta.annotation.Resource;
@@ -22,6 +23,9 @@ public class AiCodeHelperServiceFactory {
 
     @Resource
     private ChatMemoryStore chatMemoryStore;
+
+    @Resource
+    private ContentRetriever contentRetriever;
 
     /**
      * @description: AiServices.create是利用反射创建了一个实现接口的代理对象，
@@ -43,6 +47,7 @@ public class AiCodeHelperServiceFactory {
         AiCodeHelperService aiCodecHelperService = AiServices.builder(AiCodeHelperService.class)
                 .chatModel(qwenChatModel)
                 .chatMemoryProvider(memoryId -> chatMemory)
+                .contentRetriever(contentRetriever) // rag检索增强生成
                 .build();
 
         return aiCodecHelperService;
