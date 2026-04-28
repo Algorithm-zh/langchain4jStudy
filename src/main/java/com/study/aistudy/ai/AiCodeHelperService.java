@@ -4,6 +4,8 @@ import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 
+import java.util.List;
+
 /**
  * @description: TODO
  */
@@ -11,4 +13,11 @@ public interface AiCodeHelperService {
 
     @SystemMessage("${ai.code}")
     String chat(@MemoryId int memoryId, @UserMessage String userMessage);
+
+    //Prompt模式约束LLM的输出格式(框架会自动给我加prompt约束大模型的输出并将结构化数据放到我们的对象中)
+    @SystemMessage("${ai.code}")
+    Report chatForReport(String userMessage);
+
+    //学习报告
+    record Report(String name, List<String> suggestionList){}
 }

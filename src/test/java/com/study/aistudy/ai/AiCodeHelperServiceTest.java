@@ -5,10 +5,6 @@ import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.util.UUID;
-
-import static org.junit.jupiter.api.Assertions.*;
-
 @SpringBootTest
 class AiCodeHelperServiceTest {
     @Resource
@@ -26,5 +22,12 @@ class AiCodeHelperServiceTest {
         System.out.println(result);
         result = aiCodeHelperService.chat(UserId.getId(), "你好，我是谁？");
         System.out.println(result);
+    }
+
+    @Test
+    void chatForReport() {
+        String userMessage = "您好，我是小柒，请帮我指定ai学习报告";
+        AiCodeHelperService.Report report = aiCodeHelperService.chatForReport(userMessage);
+        System.out.println(report);
     }
 }
