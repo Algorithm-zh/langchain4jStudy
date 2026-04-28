@@ -1,5 +1,6 @@
 package com.study.aistudy.ai;
 
+import com.study.aistudy.ai.tools.InterviewQuestionTool;
 import dev.langchain4j.memory.ChatMemory;
 import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
@@ -48,6 +49,7 @@ public class AiCodeHelperServiceFactory {
                 .chatModel(qwenChatModel)
                 .chatMemoryProvider(memoryId -> chatMemory)
                 .contentRetriever(contentRetriever) // rag检索增强生成
+                .tools(new InterviewQuestionTool())
                 .build();
 
         return aiCodecHelperService;
