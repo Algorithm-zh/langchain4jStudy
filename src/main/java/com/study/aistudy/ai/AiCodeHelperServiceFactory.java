@@ -1,10 +1,15 @@
 package com.study.aistudy.ai;
 
+import dev.langchain4j.memory.ChatMemory;
+import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.service.AiServices;
+import dev.langchain4j.store.memory.chat.ChatMemoryStore;
 import jakarta.annotation.Resource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.UUID;
 
 /**
  * @description: TODO
@@ -15,6 +20,9 @@ public class AiCodeHelperServiceFactory {
     @Resource
     private ChatModel qwenChatModel;
 
+    @Resource
+    private ChatMemoryStore chatMemoryStore;
+
     /**
      * @description: AiServices.create是利用反射创建了一个实现接口的代理对象，
      * 这个代理对象负责将String类型的用户消息转为UserMessage并调用ChatModel，
@@ -23,8 +31,21 @@ public class AiCodeHelperServiceFactory {
      * @return: com.study.aistudy.ai.AiCodeHelperService
      */
     @Bean
-    public AiCodeHelperService aiCodeHelperService(){
-        return AiServices.create(AiCodeHelperService.class, qwenChatModel);
-    }
+    public AiCodeHelperService aiCodeHelperService() {
+        // 会话记忆，最多保存10条消息
+        UUID uuid = UUID.randomUUID();
+        ChatMemory chatMemory = MessageWindowChatMemory.builder()
+                .id(uuid)
+                .maxMessages(10)
+                .chatMemoryStore(chatMemoryStore)
+                .build();
 
+        AiCodeHelperService aiCodecHelperService = AiServices.builder(AiCodeHelperService.class)
+                .chatModel(qwenChatModel)
+                .chatMemoryProvider(memoryId -> chatMemory)
+                .build();
+
+        return aiCodecHelperService;
+    }
 }
+
