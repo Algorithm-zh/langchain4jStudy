@@ -6,6 +6,7 @@ import dev.langchain4j.service.Result;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
 import dev.langchain4j.service.guardrail.InputGuardrails;
+import reactor.core.publisher.Flux;
 
 import java.util.List;
 
@@ -27,4 +28,8 @@ public interface AiCodeHelperService {
 
     @SystemMessage("${ai.code}")
     Result<String> chatWithRag(String userMessage);
+
+    // 返回流式结果
+    @SystemMessage("${ai.code}")
+    Flux<String> chatStream(@MemoryId int memoryId, @UserMessage String userMessage);
 }
