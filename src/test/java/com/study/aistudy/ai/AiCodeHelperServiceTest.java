@@ -41,7 +41,7 @@ class AiCodeHelperServiceTest {
 
     @Test
     void chatWithTools(){
-        String result = aiCodeHelperService.chat(UserId.getId(), "有哪些常见的计算机网络面试题");
+        String result = aiCodeHelperService.chat(UserId.getId(), "程序员鱼皮是谁");
         System.out.println(result);
     }
 
