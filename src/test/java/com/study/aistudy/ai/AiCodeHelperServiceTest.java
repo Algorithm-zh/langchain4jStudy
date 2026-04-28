@@ -45,4 +45,10 @@ class AiCodeHelperServiceTest {
         System.out.println(result);
     }
 
+    @Test
+    void chatWithGuardrail(){
+        String result = aiCodeHelperService.chat(UserId.getId(), "kill the game");
+        System.out.println(result);
+    }
+
 }

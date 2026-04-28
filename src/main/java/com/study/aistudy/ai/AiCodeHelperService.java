@@ -1,15 +1,18 @@
 package com.study.aistudy.ai;
 
+import com.study.aistudy.ai.guardrail.SafeInputGuardrail;
 import dev.langchain4j.service.MemoryId;
 import dev.langchain4j.service.Result;
 import dev.langchain4j.service.SystemMessage;
 import dev.langchain4j.service.UserMessage;
+import dev.langchain4j.service.guardrail.InputGuardrails;
 
 import java.util.List;
 
 /**
  * @description: TODO
  */
+@InputGuardrails({SafeInputGuardrail.class})
 public interface AiCodeHelperService {
 
     @SystemMessage("${ai.code}")
