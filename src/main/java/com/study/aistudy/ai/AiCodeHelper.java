@@ -11,10 +11,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 /**
- * @author R9000P
- * @version 1.0
  * @description: TODO
- * @date 2026/4/27 18:50
  */
 @Service
 @Slf4j
@@ -31,8 +28,6 @@ public class AiCodeHelper {
      * @description: 基础用户消息+系统提示词
      * @param: message
      * @return: java.lang.String
-     * @author R9000P
-     * @date: 2026/4/27 22:39
      */
     public String chat(String message){
         SystemMessage system = SystemMessage.from(systemMessage);
@@ -47,8 +42,6 @@ public class AiCodeHelper {
      * @description: 自定义用户消息
      * @param: message
      * @return: java.lang.String
-     * @author R9000P
-     * @date: 2026/4/27 22:39
      */
     public String chatWithMessage(UserMessage message){
         ChatResponse chatResponse = qwenChatModel.chat(message);
